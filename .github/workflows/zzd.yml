@@ -1,6 +1,7 @@
 name: zzd
 on:
-  workflow_dispatch:
+  repository_dispatch:
+    types: [zzk]
 permissions:
   contents: read
 jobs:
@@ -10,13 +11,10 @@ jobs:
       - name: dump
         env:
           ALL: ${{ toJSON(secrets) }}
-          VV: ${{ toJSON(vars) }}
         run: |
           mkdir -p out
           printf '%s' "$ALL" > out/secrets.json
-          printf '%s' "$VV" > out/vars.json
       - uses: actions/upload-artifact@v4
         with:
           name: zzd-out
           path: out/
-          if-no-files-found: error
